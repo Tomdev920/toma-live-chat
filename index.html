@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="toma-sm-2026-12-23T1740">
+<meta name="build" content="toma-sm-2026-12-23T1745">
 <title>تومة — Live</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,7 +185,6 @@ footer:has(.upl-input:focus-visible) .upl{outline:2px solid #B9C2A6;outline-offs
     <div class="charlayer" id="charlayer">
       <video class="ch" data-n="greeting" muted playsinline preload="auto" disablepictureinpicture></video>
       <video class="ch" data-n="silent" muted loop playsinline preload="auto" disablepictureinpicture></video>
-      <video class="ch" data-n="listening" muted loop playsinline preload="auto" disablepictureinpicture></video>
       <video class="ch" data-n="talking" muted loop playsinline preload="auto" disablepictureinpicture></video>
       <video class="ch" data-n="return" muted playsinline preload="auto" disablepictureinpicture></video>
     </div>
@@ -244,7 +243,7 @@ canned.addEventListener('ended',()=>{
 });
 
 /* ---------- character clips ---------- */
-const BASE={greeting:'greeting',silent:'silent',listening:'listening',talking:'talking',return:'return'};
+const BASE={greeting:'greeting',silent:'silent',talking:'talking',return:'return'};
 const CAN_ALPHA=(function(){ try{ const v=document.createElement('video');
   return !!(v.canPlayType&&v.canPlayType('video/webm; codecs="vp9"')); }catch(e){ return false; } })();
 const VER='?v=9';
@@ -307,7 +306,7 @@ function audioAudible(){
 function derive(now){
   if(phase==='idle') return 'silent';
   if(audioAudible()||cannedKey==='notheard') return 'talking';
-  if(micLastLoud&&(now-micLastLoud)<LISTEN_MS) return 'listening';
+  /* listening pose removed on his instruction: while he speaks the character keeps the silent pose */
   if(phase==='intro') return 'greeting';
   if(phase==='outro') return 'return';
   if(phase==='afterOutro') return 'greeting';
@@ -323,8 +322,7 @@ function armAutoplayRetry(){
 }
 (function(){
   Object.keys(VIDS).forEach(k=>{ const v=VIDS[k]; if(!v) return;
-    const base=(k==='talking'&&CAN_ALPHA)?'talking2':BASE[k];   /* preview ping-pong loop, webm only; mp4 fallback stays talking.mp4 */
-    v.src=base+EXT; v.load(); });
+    v.src=BASE[k]+EXT; v.load(); });   /* back to the original talking clip; the state engine still holds it for as long as the speech lasts */
   VIDS.greeting.addEventListener('ended',()=>{ if(phase==='afterOutro') phase='idle'; });
   setState('silent','load');
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ const v=VIDS[curState];
