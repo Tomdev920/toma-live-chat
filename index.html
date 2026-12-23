@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="toma-sm-2026-12-23T1745">
+<meta name="build" content="toma-sm-2026-12-23T1750">
 <title>تومة — Live</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -322,7 +322,8 @@ function armAutoplayRetry(){
 }
 (function(){
   Object.keys(VIDS).forEach(k=>{ const v=VIDS[k]; if(!v) return;
-    v.src=BASE[k]+EXT; v.load(); });   /* back to the original talking clip; the state engine still holds it for as long as the speech lasts */
+    const base=(k==='talking'&&CAN_ALPHA)?'talking3':BASE[k];   /* original talking frames, ping-pong loop, webm only */
+    v.src=base+EXT; v.load(); });
   VIDS.greeting.addEventListener('ended',()=>{ if(phase==='afterOutro') phase='idle'; });
   setState('silent','load');
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ const v=VIDS[curState];
