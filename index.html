@@ -48,18 +48,19 @@ body{
 .pagetitle{margin:14px 0 0;font-size:26px;font-weight:800;letter-spacing:.2px;text-align:right}
 
 /* stage */
-.stage{position:relative;display:flex;align-items:center;justify-content:center;margin-top:6px}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;margin-top:4px;
+  --ch:min(70vh, calc(94vw * 1.6944))}
 .stage .blob{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);
-  width:88%;aspect-ratio:1/1;border-radius:50%;
+  width:calc(var(--ch) * 0.98);aspect-ratio:1/1;border-radius:50%;
   background:radial-gradient(circle at 50% 45%, var(--blob) 0%, rgba(241,231,216,.55) 58%, rgba(241,231,216,0) 72%);
   filter:blur(2px)}
 .stage .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   border:1px solid var(--ring);border-radius:50%;opacity:.55}
-.stage .ring.r1{width:96%;aspect-ratio:1/1}
-.stage .ring.r2{width:78%;aspect-ratio:1/1;opacity:.4}
-.stage .ring.r3{width:60%;aspect-ratio:1/1;opacity:.28}
-.stage video{position:relative;width:auto;height:min(58vh,560px);max-width:100%;object-fit:contain;
-  filter:drop-shadow(0 18px 26px rgba(57,70,27,.10))}
+.stage .ring.r1{width:calc(var(--ch) * 1.06);aspect-ratio:1/1}
+.stage .ring.r2{width:calc(var(--ch) * 0.86);aspect-ratio:1/1;opacity:.4}
+.stage .ring.r3{width:calc(var(--ch) * 0.66);aspect-ratio:1/1;opacity:.28}
+.stage video{position:relative;width:auto;height:var(--ch);max-width:100%;object-fit:contain;
+}
 
 /* transient bubble */
 .chat{margin-top:6px}
@@ -103,11 +104,11 @@ footer{margin-top:10px;display:flex;gap:8px;align-items:center;justify-content:c
 footer input[type=file]{max-width:200px;font-size:11px}
 
 @media (max-width:430px){
-  body{padding:12px 14px 16px}
+  body{padding:10px 8px 14px}
+  .stage{--ch:min(70vh, calc(96vw * 1.6944))}
   .who img{width:44px;height:44px}
   .who .name{font-size:15.5px}
   .pagetitle{font-size:22px;margin-top:10px}
-  .stage video{height:min(56vh,460px)}
   .bubble{font-size:14px;padding:12px 15px;border-radius:20px}
   .bar{padding:9px 10px;gap:8px}
   .spk{width:44px;height:44px}
