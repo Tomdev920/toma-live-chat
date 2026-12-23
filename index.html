@@ -117,8 +117,8 @@ footer input[type=file]{max-width:230px;font-size:11.5px}
   </div>
   <div class="keyrow" style="margin-top:9px">
     <select id="model">
-      <option value="gemini-live-1">gemini-live-1 — أسرع، ٢٠ جلسة/يوم مجانًا</option>
-      <option value="gemini-4-live">gemini-4-live — من غير حد يومي</option>
+      <option value="gemini-4-live" selected>gemini-4-live — من غير حد يومي (الافتراضي)</option>
+      <option value="gemini-live-1">gemini-live-1 — أسرع، بس ٢٠ جلسة في اليوم</option>
       <option value="gemini-3.8-live">gemini-3.8-live</option>
     </select>
     <select id="voice"></select>
@@ -146,7 +146,7 @@ footer input[type=file]{max-width:230px;font-size:11.5px}
   <div class="controls">
     <button class="mic" id="mic">🎙️ اضغط واتكلم</button>
     <button class="stopbtn" id="stop">وقف</button>
-    <div class="lat" id="lat">— · gemini-live-1</div>
+    <div class="lat" id="lat">— · gemini-4-live</div>
   </div>
 </main>
 
@@ -174,7 +174,7 @@ VOICES.forEach(v=>{ if(seen.has(v))return; seen.add(v);
   const o=document.createElement('option'); o.value=v; o.textContent=v; $('voice').appendChild(o); });
 $('voice').value=localStorage.getItem('toma_chat_voice')||'Charon';
 $('voice').onchange=()=>localStorage.setItem('toma_chat_voice',$('voice').value);
-$('model').value=localStorage.getItem('toma_chat_model')||'gemini-live-1';
+$('model').value=localStorage.getItem('toma_chat_model')||'gemini-4-live';
 $('model').onchange=()=>{ localStorage.setItem('toma_chat_model',$('model').value); latEl.textContent='— · '+$('model').value; };
 latEl.textContent='— · '+$('model').value;
 
