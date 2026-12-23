@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>تومة — Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#FCFAF5; --olive:#3E4A33; --olive2:#4E5C42; --muted:#8B927F;
+  --line:#E8E3D6; --card:#FFFFFF; --ok:#4C8C4A;
+  --shadow:0 18px 44px rgba(62,74,51,.10);
+  --shadow-sm:0 6px 16px rgba(62,74,51,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--bone); color:var(--olive);
+  font-family:"Cairo","Segoe UI",system-ui,Tahoma,Arial,sans-serif;
+  line-height:1.7; font-weight:400;
+  height:100vh; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center;
+  padding:14px 14px 12px;
+}
+.top{width:100%;max-width:600px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.who{display:flex;align-items:center;gap:9px}
+.who img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 18%;
+  background:#EFEAD9;border:2px solid #fff;box-shadow:var(--shadow-sm)}
+.who .name{font-weight:700;font-size:15px;line-height:1.2}
+.who .conn{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+.keybtn{background:#fff;border:1px solid var(--line);color:var(--olive);border-radius:12px;
+  padding:7px 12px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap;box-shadow:var(--shadow-sm)}
+.keybtn:hover{background:#F7F3E9}
+.keypanel{width:100%;max-width:600px;margin:0 auto 10px;background:#fff;border:1px solid var(--line);
+  border-radius:18px;padding:12px;display:none;box-shadow:var(--shadow-sm)}
+.keypanel.open{display:block}
+.keyrow{display:flex;gap:10px;flex-wrap:wrap}
+.keyrow>*{flex:1 1 200px}
+input,select,button{font:inherit;color:var(--olive)}
+input,select{background:#FCFAF5;border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;font-size:13.5px}
+button{background:#F4F0E6;border:1px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600}
+.mini{font-size:11.5px;color:var(--muted);margin-top:8px}
+.mini .ok{color:var(--ok);font-weight:600}
+
+main.card{
+  width:100%; max-width:600px; flex:1 1 auto; min-height:0;
+  background:transparent; border:none; padding:0;
+  display:flex; flex-direction:column; gap:10px;
+}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand h1{font-size:17px;margin:0;font-weight:800}
+.brand .sub{margin:0;color:var(--muted);font-size:11.5px;font-weight:400}
+.status{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--olive2);font-weight:600;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap;box-shadow:var(--shadow-sm)}
+.pulse{width:8px;height:8px;border-radius:50%;background:#C9CDBE;flex:0 0 8px}
+.pulse.on{background:var(--ok);animation:p 1.6s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(76,140,74,.45)}70%{box-shadow:0 0 0 9px rgba(76,140,74,0)}100%{box-shadow:0 0 0 0 rgba(76,140,74,0)}}
+
+.hero{flex:0 0 auto; height:42%; min-height:180px; display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden; background:transparent}
+.hero img{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain;
+  filter:drop-shadow(0 14px 22px rgba(62,74,51,.16));animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.bubbles{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:2px 4px 2px 2px;
+  scrollbar-width:thin;scrollbar-color:#DCD6C6 transparent}
+.bubbles::-webkit-scrollbar{width:6px}
+.bubbles::-webkit-scrollbar-thumb{background:#DCD6C6;border-radius:3px}
+.bubble{max-width:88%;border-radius:18px;padding:10px 14px;font-size:14px;white-space:pre-wrap;line-height:1.75;
+  animation:in .18s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.bubble.toma{align-self:flex-end;background:#fff;color:var(--olive);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.bubble.user{align-self:flex-start;background:var(--olive);color:#fff;border:1px solid var(--olive)}
+.bubble .replay{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;font-weight:600;
+  background:#F7F3E9;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--olive2);cursor:pointer}
+.bubble .replay:hover{background:#EFEAD9}
+
+.wave{display:flex;align-items:flex-end;gap:3px;height:22px;opacity:.45;transition:opacity .2s;flex:0 0 auto;justify-content:center}
+.wave.on{opacity:1}
+.wave i{display:block;width:3px;border-radius:2px;background:var(--olive);height:4px}
+.wave.on i{animation:w .9s ease-in-out infinite}
+@keyframes w{0%,100%{height:4px}50%{height:18px}}
+
+.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;flex:0 0 auto;
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:var(--shadow-sm)}
+.mic{flex:1 1 200px;background:var(--olive);border-color:var(--olive);color:#fff;font-weight:700;font-size:15.5px;
+  padding:13px 18px;border-radius:16px;box-shadow:0 8px 18px rgba(62,74,51,.20)}
+.mic:hover{background:var(--olive2)}
+.mic.rec{background:#A8443A;border-color:#A8443A;box-shadow:0 8px 18px rgba(168,68,58,.22)}
+.stopbtn{flex:0 0 auto;padding:13px 16px;border-radius:16px;background:#F4F0E6;color:var(--olive2)}
+.lat{flex:0 0 100%;font-size:11px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+footer{width:100%;max-width:600px;margin:8px auto 0;color:var(--muted);font-size:11px;display:flex;
+  gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;flex:0 0 auto}
+footer input[type=file]{max-width:220px;font-size:11px}
+@media (max-width:520px){ body{padding:10px} .brand .sub{display:none} }
+@media (max-height:700px){ .hero{height:34%;min-height:150px} }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="who">
+    <img src="char.png" alt="تومة">
+    <div>
+      <div class="name">تومة</div>
+      <div class="conn"><span class="dot"></span> متصل · بيسمعك</div>
+    </div>
+  </div>
+  <button class="keybtn" id="keyToggle">🔑 المفتاح</button>
+</div>
+
+<div class="keypanel" id="keyPanel">
+  <div class="keyrow">
+    <input id="key" type="password" placeholder="مفتاح Gemini API — AQ.…" autocomplete="off" spellcheck="false">
+    <button id="saveKey" style="flex:0 0 110px">احفظ</button>
+  </div>
+  <div class="keyrow" style="margin-top:9px">
+    <select id="model">
+      <option value="gemini-4-live" selected>gemini-4-live — من غير حد يومي (الافتراضي)</option>
+      <option value="gemini-live-1">gemini-live-1 — أسرع، بس ٢٠ جلسة في اليوم</option>
+      <option value="gemini-3.8-live">gemini-3.8-live</option>
+    </select>
+    <select id="voice"></select>
+  </div>
+  <div class="mini" id="keyStatus">المفتاح بيتخزن في المتصفح ده بس، ومش موجود في الصفحة ولا في الكود.</div>
+</div>
+
+<main class="card">
+  <div class="cardhead">
+    <div class="brand">
+      <h1>تومة — Live</h1>
+      <p class="sub">اتكلم مع تومة بالصوت، وهو بيرد عليك بالمصري.</p>
+    </div>
+    <div class="status"><span class="pulse" id="pulse"></span><span id="statusText">جاهز</span></div>
+  </div>
+
+  <div class="hero"><img src="char.png" alt="تومة"></div>
+
+  <div class="bubbles" id="bubbles">
+    <div class="bubble toma">أهلا يا صاحبي، أنا تومة. اضغط واتكلم وأنا هسمعك وأرد عليك بالمصري.</div>
+  </div>
+
+  <div class="wave" id="wave"></div>
+
+  <div class="controls">
+    <button class="mic" id="mic">🎙️ اضغط واتكلم</button>
+    <button class="stopbtn" id="stop">وقف</button>
+    <div class="lat" id="lat">— · gemini-4-live</div>
+  </div>
+</main>
+
+<footer>
+  <span>المايك مش شغال؟ ارفع تسجيل بدل الكلام:</span>
+  <input id="file" type="file" accept="audio/*">
+</footer>
+
+<script>
+const VOICES=["Charon","Orus","Fenrir","Puck","Enceladus","Iapetus","Umbriel","Algenib","Alnilam","Schedar","Gacrux","Achird","Sadaltager","Zubenelgenubi","Algieba","Rasalgethi","Sadachbia","Sulafat","Vindemiatrix","Achernar","Kore","Aoede","Leda","Callirrhoe","Autonoe","Despina","Erinome","Laomedeia","Pulcherrima","Zephyr"];
+const $=id=>document.getElementById(id);
+const bubblesEl=$('bubbles'), statusText=$('statusText'), pulse=$('pulse'), wave=$('wave'), latEl=$('lat');
+const micBtn=$('mic'), stopBtn=$('stop'), keyEl=$('key'), keyStatus=$('keyStatus');
+
+let ws=null, running=false, ctxIn=null, ctxOut=null, stream=null, node=null, nextPlay=0;
+let tLastSent=0, tFirstAudio=null, sentAny=false, pendingPcm=new Int16Array(0);
+let curUser=null, curToma=null, lastReply=[], busy=false;
+
+// ---- waveform bars
+for(let i=0;i<44;i++){ const b=document.createElement('i'); b.style.animationDelay=(i*0.055).toFixed(2)+'s'; wave.appendChild(b); }
+
+// ---- voices
+const seen=new Set();
+VOICES.forEach(v=>{ if(seen.has(v))return; seen.add(v);
+  const o=document.createElement('option'); o.value=v; o.textContent=v; $('voice').appendChild(o); });
+$('voice').value=localStorage.getItem('toma_chat_voice')||'Charon';
+$('voice').onchange=()=>localStorage.setItem('toma_chat_voice',$('voice').value);
+$('model').value=localStorage.getItem('toma_chat_model')||'gemini-4-live';
+$('model').onchange=()=>{ localStorage.setItem('toma_chat_model',$('model').value); latEl.textContent='— · '+$('model').value; };
+latEl.textContent='— · '+$('model').value;
+
+function loadKey(){
+  const k=localStorage.getItem('toma_chat_key');
+  if(k){ keyEl.value=k; keyStatus.innerHTML='<span class="ok">مفتاح محفوظ في المتصفح ده ✓</span>'; }
+  else keyStatus.textContent='مفيش مفتاح محفوظ. الصق المفتاح مرة واحدة وهيفضل هنا.';
+}
+$('keyToggle').onclick=()=>$('keyPanel').classList.toggle('open');
+$('saveKey').onclick=()=>{
+  const k=keyEl.value.trim();
+  if(!k){ localStorage.removeItem('toma_chat_key'); keyStatus.textContent='اتمسح.'; return; }
+  localStorage.setItem('toma_chat_key',k);
+  keyStatus.innerHTML='<span class="ok">اتحفظ في المتصفح ده بس ✓</span>';
+};
+loadKey();
+
+function setStatus(txt, live){ statusText.textContent=txt; pulse.classList.toggle('on', !!live); wave.classList.toggle('on', !!live); }
+
+function b64(bytes){
+  let s=''; const CH=0x8000;
+  for(let i=0;i<bytes.length;i+=CH) s+=String.fromCharCode.apply(null, bytes.subarray(i,i+CH));
+  return btoa(s);
+}
+function floatTo16(f32){ const o=new Int16Array(f32.length);
+  for(let i=0;i<f32.length;i++){ const s=Math.max(-1,Math.min(1,f32[i])); o[i]= s<0? s*0x8000 : s*0x7fff; } return o; }
+function downsample(f32, from, to){
+  if(from===to) return f32;
+  const ratio=from/to, len=Math.round(f32.length/ratio), out=new Float32Array(len);
+  for(let i=0;i<len;i++){ const a=Math.floor(i*ratio), b=Math.min(f32.length,Math.floor((i+1)*ratio));
+    let s=0,n=0; for(let j=a;j<b;j++){ s+=f32[j]; n++; } out[i]= n? s/n : 0; }
+  return out;
+}
+function concat16(a,b){ const o=new Int16Array(a.length+b.length); o.set(a,0); o.set(b,a.length); return o; }
+
+// ---- bubbles
+function addBubble(role, text){
+  const d=document.createElement('div');
+  d.className='bubble '+role;
+  d.textContent=text||'';
+  bubblesEl.appendChild(d);
+  bubblesEl.scrollTop=bubblesEl.scrollHeight;
+  return d;
+}
+function appendText(el, t){
+  el.textContent += t;
+  bubblesEl.scrollTop=bubblesEl.scrollHeight;
+}
+function attachReplay(el){
+  if(!lastReply.length) return;
+  if(el.querySelector('.replay')) return;
+  const b=document.createElement('button');
+  b.className='replay'; b.type='button'; b.textContent='🔊 اسمع تاني';
+  b.onclick=()=>{ if(ctxOut){ const buf=mergeReply(); if(buf) playBuffer(buf); } };
+  el.appendChild(b);
+}
+
+// ---- audio out
+function mergeReply(){
+  if(!lastReply.length) return null;
+  let n=0; lastReply.forEach(a=>n+=a.length);
+  const all=new Int16Array(n); let o=0;
+  lastReply.forEach(a=>{ all.set(a,o); o+=a.length; });
+  const f=new Float32Array(n); for(let i=0;i<n;i++) f[i]=all[i]/32768;
+  const buf=ctxOut.createBuffer(1,f.length,24000); buf.copyToChannel(f,0); return buf;
+}
+function playBuffer(buf){
+  const src=ctxOut.createBufferSource(); src.buffer=buf; src.connect(ctxOut.destination);
+  const now=ctxOut.currentTime; nextPlay=Math.max(now+0.05,nextPlay);
+  src.start(nextPlay); nextPlay+=buf.duration;
+}
+function playPcm(b64data){
+  if(!ctxOut) ctxOut=new AudioContext({sampleRate:24000});
+  const bin=atob(b64data), n=bin.length, bytes=new Uint8Array(n);
+  for(let i=0;i<n;i++) bytes[i]=bin.charCodeAt(i);
+  const i16=new Int16Array(bytes.buffer);
+  lastReply.push(i16);
+  const f=new Float32Array(i16.length); for(let i=0;i<i16.length;i++) f[i]=i16[i]/32768;
+  const buf=ctxOut.createBuffer(1,f.length,24000); buf.copyToChannel(f,0);
+  const src=ctxOut.createBufferSource(); src.buffer=buf; src.connect(ctxOut.destination);
+  const now=ctxOut.currentTime; if(nextPlay<now) nextPlay=now+0.05;
+  src.start(nextPlay); nextPlay+=buf.duration;
+  if(!tFirstAudio) tFirstAudio=performance.now();
+}
+
+function sendAudioChunk(int16){
+  if(!ws||ws.readyState!==1) return;
+  const bytes=new Uint8Array(int16.buffer,int16.byteOffset,int16.byteLength);
+  ws.send(JSON.stringify({realtimeInput:{audio:{data:b64(bytes),mimeType:'audio/pcm;rate=16000'}}}));
+  tLastSent=performance.now(); sentAny=true;
+}
+
+// ---- session
+async function connect(){
+  const key=localStorage.getItem('toma_chat_key')||keyEl.value.trim();
+  if(!key){ setStatus('محتاج تحط المفتاح الأول.'); $('keyPanel').classList.add('open'); return false; }
+  const model=$('model').value, voice=$('voice').value;
+  const url='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(key);
+  setStatus('بفتح الاتصال…');
+  ws=new WebSocket(url); ws.binaryType='arraybuffer';
+  const ready=new Promise((resolve,reject)=>{
+    const to=setTimeout(()=>reject(new Error('الاتصال خد وقت طويل')),15000);
+    ws.onopen=()=>{
+      ws.send(JSON.stringify({setup:{
+        model:'models/'+model,
+        generationConfig:{responseModalities:['AUDIO'],
+          speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}},languageCode:'ar-EG'}},
+        systemInstruction:{parts:[{text:'انت «تومة»، مساعد مصري بيحكي بالمصري العامي (لهجة القاهرة). ردّ دايمًا بالمصري العامي مش بالفصحى، جمل قصيرة وطبيعية، ودود ومباشر، ومتطولش.'}]},
+        outputAudioTranscription:{}, inputAudioTranscription:{}
+      }}));
+    };
+    ws.onmessage=(ev)=>{
+      let j; try{ j=JSON.parse(typeof ev.data==='string'?ev.data:new TextDecoder().decode(ev.data)); }catch(e){ return; }
+      if(j.setupComplete){ clearTimeout(to); resolve(true); return; }
+      if(j.error){ clearTimeout(to); reject(new Error((j.error.message||JSON.stringify(j.error)))); return; }
+      onServer(j);
+    };
+    ws.onerror=()=>{ clearTimeout(to); reject(new Error('خطأ في الاتصال (المفتاح؟)')); };
+    ws.onclose=(e)=>{
+      busy=false; setStatus('الاتصال اتقفل ('+e.code+') — دوس اتكلم تاني.', false);
+      running=false; micBtn.classList.remove('rec'); micBtn.textContent='🎙️ اضغط واتكلم';
+    };
+  });
+  try{ await ready; return true; }
+  catch(e){ setStatus(e.message); try{ws.close();}catch(_){} ws=null; return false; }
+}
+
+function onServer(j){
+  if(j.error){ setStatus('خطأ من السيرفر: '+(j.error.message||'')); return; }
+  const sc=j.serverContent; if(!sc) return;
+  if(sc.inputTranscription && sc.inputTranscription.text){
+    if(!curUser) curUser=addBubble('user','');
+    appendText(curUser, sc.inputTranscription.text);
+  }
+  if(sc.outputTranscription && sc.outputTranscription.text){
+    if(!curToma) curToma=addBubble('toma','');
+    appendText(curToma, sc.outputTranscription.text);
+  }
+  (sc.modelTurn&&sc.modelTurn.parts||[]).forEach(p=>{
+    if(p.inlineData&&p.inlineData.data){ playPcm(p.inlineData.data); }
+    else if(p.text){ if(!curToma) curToma=addBubble('toma',''); appendText(curToma, p.text); }
+  });
+  if(sc.interrupted){ nextPlay=0; }
+  if(sc.turnComplete){
+    if(curToma) attachReplay(curToma);
+    curUser=null; curToma=null; busy=false;
+    const l=(tFirstAudio&&tLastSent)?((tFirstAudio-tLastSent)/1000).toFixed(2)+' ثانية':null;
+    if(l) latEl.textContent=l+' · '+$('model').value;
+    setStatus('خلص الرد.', false);
+    stopMic();
+  }
+}
+
+async function startMic(){
+  if(busy) return;
+  if(!ws||ws.readyState!==1){ if(!await connect()) return; }
+  try{ stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); }
+  catch(e){ setStatus('المتصفح رفض المايك: '+e.message); return; }
+  ctxIn=new AudioContext();
+  const src=ctxIn.createMediaStreamSource(stream);
+  node=ctxIn.createScriptProcessor(4096,1,1);
+  node.onaudioprocess=(ev)=>{
+    const ds=downsample(ev.inputBuffer.getChannelData(0), ctxIn.sampleRate, 16000);
+    pendingPcm=concat16(pendingPcm, floatTo16(ds));
+    while(pendingPcm.length>=3200){ sendAudioChunk(pendingPcm.subarray(0,3200)); pendingPcm=pendingPcm.slice(3200); }
+  };
+  src.connect(node); node.connect(ctxIn.destination);
+  running=true; busy=true; tFirstAudio=null; sentAny=false; lastReply=[]; curUser=null; curToma=null;
+  micBtn.classList.add('rec'); micBtn.textContent='⏹️ بيسمعك… دوس توقف';
+  setStatus('بيسمعك دلوقتي', true);
+}
+
+function stopMic(){
+  if(node){ try{node.disconnect();}catch(_){} node=null; }
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+  if(ctxIn){ try{ctxIn.close();}catch(_){} ctxIn=null; }
+  if(pendingPcm.length){ sendAudioChunk(pendingPcm); pendingPcm=new Int16Array(0); }
+  if(ws&&ws.readyState===1&&sentAny){ ws.send(JSON.stringify({realtimeInput:{audioStreamEnd:true}})); sentAny=false; }
+  running=false; micBtn.classList.remove('rec'); micBtn.textContent='🎙️ اضغط واتكلم';
+  pulse.classList.remove('on'); wave.classList.remove('on');
+  if(busy && statusText.textContent.indexOf('خلص')<0) setStatus('بجهز الرد…');
+}
+
+micBtn.onclick=async()=>{
+  if(running){ stopMic(); return; }
+  await startMic();
+};
+stopBtn.onclick=()=>{ if(running) stopMic(); };
+
+// ---- file fallback
+$('file').onchange=async (e)=>{
+  const f=e.target.files[0]; if(!f) return;
+  if(!ws||ws.readyState!==1){ if(!await connect()) return; }
+  lastReply=[]; curUser=null; curToma=null; busy=true; tFirstAudio=null; sentAny=false;
+  setStatus('بقرا الملف…');
+  try{
+    const ab=await f.arrayBuffer();
+    const tmp=new AudioContext();
+    const buf=await tmp.decodeAudioData(ab);
+    const ds=downsample(buf.getChannelData(0), buf.sampleRate, 16000);
+    const i16=floatTo16(ds);
+    for(let i=0;i<i16.length;i+=3200){
+      sendAudioChunk(i16.subarray(i,i+3200));
+      await new Promise(r=>setTimeout(r,80));
+    }
+    if(ws&&ws.readyState===1) ws.send(JSON.stringify({realtimeInput:{audioStreamEnd:true}}));
+    setStatus('مستني الرد…');
+  }catch(err){ setStatus('مش قادر أقرا الملف: '+err.message); busy=false; }
+};
+</script>
+</body>
+</html>
