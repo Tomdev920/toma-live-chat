@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="toma-sm-2026-12-23T1725">
+<meta name="build" content="toma-sm-2026-12-23T1730">
 <title>تومة — Live</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +105,14 @@ input,select{font:inherit;color:var(--olive);background:var(--cream);border:1px 
 .mini .ok{color:#4C8C4A;font-weight:600}
 footer{margin-top:6px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;
   color:var(--muted);font-size:11px}
-footer input[type=file]{max-width:200px;font-size:11px}
+.upl-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;clip:rect(0 0 0 0);overflow:hidden}
+.upl{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border-radius:999px;
+  border:1px solid #E2D8C7;background:#FBF3E8;color:var(--olive);font-size:11.5px;font-weight:600;line-height:1;
+  transition:background .15s ease,border-color .15s ease,color .15s ease}
+.upl:hover{background:#F6EBDA;border-color:#D8CCB7}
+.upl svg{width:13px;height:13px;flex:0 0 auto}
+.upl.has{border-color:#C9D2AE;background:#F2F5E6;color:#4C6B22}
+footer:has(.upl-input:focus-visible) .upl{outline:2px solid #B9C2A6;outline-offset:2px}
 
 @media (max-height:660px){
   .chat{height:50px}
@@ -208,8 +215,12 @@ footer input[type=file]{max-width:200px;font-size:11px}
   <div class="model" id="lat">gemini-4-live</div>
 
   <footer>
-    <span>المايك مش شغال؟ ارفع تسجيل:</span>
-    <input id="file" type="file" accept="audio/*">
+    <span>المايك مش شغال؟</span>
+    <label class="upl" for="file">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5V4.5m0 0L8.2 8.3M12 4.5l3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15v3.2a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8V15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span id="uplName">ارفع تسجيل</span>
+    </label>
+    <input id="file" class="upl-input" type="file" accept="audio/*">
   </footer>
 </div>
 
@@ -539,6 +550,9 @@ endBtn.onclick=()=>{ if(inCall) endCall(); };
 
 $('file').onchange=async (e)=>{
   const f=e.target.files[0]; if(!f) return;
+  const nm=$('uplName'), up=document.querySelector('.upl');
+  if(nm){ nm.textContent = f.name.length>20 ? f.name.slice(0,17)+'…' : f.name; }
+  if(up) up.classList.add('has');
   if(!ws||ws.readyState!==1){ if(!await connect()) return; }
   lastReply=[]; tFirstAudio=null; tSpeechEnd=0; heard=true; lastSpoken=''; micLastLoud=0;
   phase='live';
